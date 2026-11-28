@@ -94,7 +94,7 @@
     }
   ],
   "consultations": [],
-  "nutritionPlans": [
+  "nutrition-plans": [
     {
       "id": 1,
       "name": "Plan de Pérdida de Peso",
@@ -123,7 +123,7 @@
       "status": "Inactive"
     }
   ],
-  "mealPlans": [
+  "meal-plans": [
     {
       "id": 1,
       "nutritionPlanId": 1,
@@ -188,7 +188,7 @@
       "calories": 500
     }
   ],
-  "foodRecommendations": [
+  "food-recommendations": [
     {
       "id": 1,
       "mealPlanId": 1,
