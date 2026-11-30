@@ -66,7 +66,9 @@ async function load() {
       Object.assign(patientForm, emptyPatientProfile(), profileStore.patientProfile ?? {});
     } else {
       await profileStore.loadNutritionist(userId.value);
-      Object.assign(nutritionistForm, emptyNutritionistProfile(), profileStore.nutritionistProfile ?? {});
+      Object.assign(nutritionistForm, emptyNutritionistProfile(), {
+        specialty: profileStore.nutritionistProfile?.specialty ?? '', experience_years: profileStore.nutritionistProfile?.experienceYears ?? profileStore.nutritionistProfile?.experience_years ?? ''
+      });
     }
   } catch {
     formError.value = t('profile.messages.loadError');
