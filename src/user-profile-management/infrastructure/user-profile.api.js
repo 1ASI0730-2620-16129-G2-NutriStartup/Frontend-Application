@@ -19,8 +19,8 @@ function createCollectionEndpoint(path) {
   };
 }
 
-export const userProfilesApi = createCollectionEndpoint('/user_profiles');
-export const goalsApi = createCollectionEndpoint('/goals');
-export const preferencesApi = createCollectionEndpoint('/preferences');
-export const restrictionsApi = createCollectionEndpoint('/restrictions');
-export const nutritionistProfilesApi = createCollectionEndpoint('/nutritionist_profiles');
+export const userProfilesApi = createCollectionEndpoint('/api/v1/user_profiles');
+export const goalsApi = createCollectionEndpoint('/api/v1/goals');
+export const preferencesApi = createCollectionEndpoint('/api/v1/preferences');
+export const restrictionsApi = createCollectionEndpoint('/api/v1/restrictions');
+export const nutritionistProfilesApi = createCollectionEndpoint('/api/v1/nutritionist_profiles');
