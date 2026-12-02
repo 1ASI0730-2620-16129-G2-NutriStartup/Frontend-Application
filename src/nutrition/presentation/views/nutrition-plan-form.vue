@@ -79,7 +79,7 @@ const navigateBack = () => {
         <label for="objective">{{ t('nutrition-plans.objective') }}</label>
         <pv-input-text id="objective" v-model="form.objective" class="w-full" required />
         <div class="field mb-3">
-          <label for="startDate">Start Date</label>
+          <label for="startDate">{{ t('nutrition-plans.start-date') }}</label>
           <input
               id="startDate"
               v-model="form.startDate"
@@ -89,7 +89,7 @@ const navigateBack = () => {
           />
         </div>
         <div class="field mb-3">
-          <label for="endDate">End Date</label>
+          <label for="endDate">{{ t('nutrition-plans.end-date') }}</label>
           <input
               id="endDate"
               v-model="form.endDate"
