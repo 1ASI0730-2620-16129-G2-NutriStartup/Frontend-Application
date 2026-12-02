@@ -15,7 +15,15 @@ export class NutritionPlan {
         } catch (e) {
             throw new Error('Nutrition Plan startDate must be a valid date');
         }
-        if (dateTime1.isFuture()) throw new Error('Nutrition Plan startDate cannot be in the future');
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const selectedStartDate = dateTime1.toDate();
+        selectedStartDate.setHours(0, 0, 0, 0);
+
+        if (selectedStartDate < today) {
+            throw new Error('Nutrition Plan startDate cannot be in the past');
+        }
 
         this.startDate = dateTime1;
 
@@ -25,7 +33,9 @@ export class NutritionPlan {
         } catch (e) {
             throw new Error('Nutrition Plan endDate must be a valid date');
         }
-        if (dateTime1.isFuture()) throw new Error('Nutrition Plan endDate cannot be in the future');
+        if (dateTime2 <= dateTime1) {
+            throw new Error('Nutrition Plan endDate must be after startDate');
+        }
 
         this.endDate = dateTime2;
 

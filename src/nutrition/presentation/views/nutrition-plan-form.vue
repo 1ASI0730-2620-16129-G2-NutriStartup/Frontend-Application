@@ -2,7 +2,7 @@
 import {useI18n} from "vue-i18n";
 import {useRoute, useRouter} from "vue-router";
 import useNutritionStore from "../../application/nutrition.store.js";
-import {computed, onMounted, ref} from "vue";
+import {computed, onMounted, ref, watch} from "vue";
 import {NutritionPlan} from "../../domain/model/nutrition-plan.entity.js";
 
 const {t} = useI18n();
@@ -10,6 +10,7 @@ const route = useRoute();
 const router = useRouter();
 const store = useNutritionStore();
 const { errors, addNutritionPlan, updateNutritionPlan } = store;
+const validationError = ref('');
 
 const form = ref({
   name: '', description: '',
@@ -20,6 +21,24 @@ const form = ref({
 const isEdit = computed(() => {
   return !!route.params.id;
 });
+
+const minimumEndDate = computed(() => {
+  if (!form.value.startDate) return '';
+
+  const [year, month, day] = form.value.startDate.split('-').map(Number);
+  const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
+  return nextDay.toISOString().slice(0, 10);
+});
+
+watch(
+  () => form.value.startDate,
+  () => {
+    if (minimumEndDate.value && (!form.value.endDate || form.value.endDate < minimumEndDate.value)) {
+      form.value.endDate = minimumEndDate.value;
+    }
+    validationError.value = '';
+  }
+);
 
 onMounted(() => {
   console.log("Mounted nutrition plan form");
@@ -44,23 +63,27 @@ function getNutritionPlanById(id) {
 }
 
 const saveNutritionPlan = () => {
-  const nutritionPlan = new NutritionPlan({
-    id: isEdit.value ? Number(route.params.id) : null,
-    name: form.value.name,
-    description: form.value.description,
-    objective: form.value.objective,
-    startDate: form.value.startDate,
-    endDate: form.value.endDate,
-    status: form.value.status
-  });
-  if (isEdit.value) {
-    updateNutritionPlan(nutritionPlan);
-  } else {
-    addNutritionPlan(nutritionPlan);
+  validationError.value = '';
+  try {
+    const nutritionPlan = new NutritionPlan({
+      id: isEdit.value ? Number(route.params.id) : null,
+      name: form.value.name,
+      description: form.value.description,
+      objective: form.value.objective,
+      startDate: form.value.startDate,
+      endDate: form.value.endDate,
+      status: form.value.status
+    });
+    if (isEdit.value) {
+      updateNutritionPlan(nutritionPlan);
+    } else {
+      addNutritionPlan(nutritionPlan);
+    }
+    navigateBack();
+  } catch (error) {
+    validationError.value = error.message;
   }
-  navigateBack();
 };
-
 
 const navigateBack = () => {
   router.push({ name: 'nutrition-plans-nutritionist' });
@@ -95,6 +118,7 @@ const navigateBack = () => {
               v-model="form.endDate"
               class="w-full"
               type="date"
+              :min="minimumEndDate"
               required
           />
         </div>
@@ -114,6 +138,9 @@ const navigateBack = () => {
           typeof="button"
           @click="navigateBack" />
     </form>
+    <div v-if="validationError" class="text-red-500 mt-3" role="alert">
+      {{ validationError }}
+    </div>
     <div v-if="errors.length" class="text-red-500 mt-3">
       {{ t('errors.occurred') }}:
       {{ errors.map(e => e.message).join(', ') }}
