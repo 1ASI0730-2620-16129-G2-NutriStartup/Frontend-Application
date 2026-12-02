@@ -15,15 +15,6 @@ export class NutritionPlan {
         } catch (e) {
             throw new Error('Nutrition Plan startDate must be a valid date');
         }
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const selectedStartDate = dateTime1.toDate();
-        selectedStartDate.setHours(0, 0, 0, 0);
-
-        if (selectedStartDate < today) {
-            throw new Error('Nutrition Plan startDate cannot be in the past');
-        }
 
         this.startDate = dateTime1;
 
